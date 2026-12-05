@@ -1,8 +1,8 @@
 ---
 title: 'Can a computer prove that a list is complete? `\\[1.2ex]\large\itshape`{=latex} Introductory text to A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete'
-description: "An introduction, without needing equations, to what it means for a computer to prove that a list is complete. The reader will understand minimal vanishing sums of weight 17, what a proof assistant checks, and what the Lean proof did and did not cover."
+description: "An introduction, without needing equations, to what it means for a computer to prove that a list is complete: the reader will understand minimal vanishing sums of weight 17, what a proof assistant checks, and what the Lean proof did and did not cover. Version 1.0.2 corrects three statements of version 1.0.1."
 author: "Michaël Perreault"
-date: "2026-11-30"
+date: "2026-12-05"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -16,9 +16,15 @@ header_title: "Can a computer prove that a list is complete?"
 \floatplacement{figure}{!ht}
 ```
 
-DOI of this text: doi:10.5281/zenodo.NNNNNNNN (to be added)
+DOI of this text: [doi:10.5281/zenodo.24671749](https://doi.org/10.5281/zenodo.24671749) (all versions)
 
 This is an introductory text to the research paper *A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete* [Per26b], by the same author. The paper has the proofs and the code. This note has the idea, built up from small pictures. No equations are needed to follow it. It says what the computer checked, what you have to trust, and what the proof does not cover.
+
+# Correction (v1.0.2) {#correction}
+
+Versions 1.0 and 1.0.1 of this text made three statements that were not correct, and this version corrects them. First, they said that the list of Christie, Dykema and Klep [CDK] has 8258 sums of weight 17. They said it in three places: in the text ("The list of [CDK] has 8258, so it misses two"), in the caption of Figure 3 and on the blue bar of Figure 3. But the authors of [CDK] list 51 types at weight 17, which are recipes for sums, and give no count of sums. The number 8258 is our own count: it is what those 51 types give when our earlier paper [Per26a] writes them out as sums. The text, the caption and the figure now say so, as the research paper does from its version 1.0.4. Second, they said that the counts below weight 17 "agree with the published counts to weight 16 [CDK]". At those weights too, the authors of [CDK] list types and give no count of sums. The counts that agree are the ones their types give when written out as sums in [Per26a], and the text now says so. Third, they said that "a clean build takes about 6.2 hours of processor time". The build that was timed was not a clean one: it was the first full build of the proof, run as 198 build commands, with one file already built. The text now calls it the first full build and adds the time of the second, as the research paper does from its version 1.0.4. No result of the paper changes. The other changes are small, such as these: the line at the top now gives the DOI of this text, which was left unfilled; the correction of Lemma 2 is described as one that the earlier paper now carries; the memory figure is now 14.45 GiB, where it was 14.4; Ward, Daugherty and Ryan are named; and a few technical terms get a word of explanation.
+
+The terms used here are explained in the sections below.
 
 # Arrows that cancel
 
@@ -30,13 +36,13 @@ Three small examples are in Figure 1. Two arrows pointing in opposite directions
 
 Some cancellations are made of smaller ones. A sum is **minimal** when no smaller group of its arrows cancels on its own. The triangle is minimal: one arrow never cancels, and any two of its arrows point in different directions without being opposite, so no one or two of its arrows cancel. A triangle with an opposite pair added is not minimal, because the pair already cancels by itself. Two opposite pairs are not minimal either.
 
-Turning the whole picture by a fraction of a full turn, such as a fifth or two fifths, gives the same shape in a new position. We do not count it as a new sum. We say we count **up to rotation**. Two sums that are related by a deeper symmetry of the numbers are counted as different, and this text does the same.
+Turning the whole picture by a fraction of a full turn, such as a fifth or two fifths, gives the same shape in a new position. We do not count it as a new sum. We say we count **up to rotation**. The paper counts two sums related by a deeper symmetry of the numbers as different, and this text does the same.
 
 Not every weight has a minimal sum. There is none of weight 4, and the paper proves this in Lean. At weight 17 there are many. One of them is easy to draw: seventeen arrows spaced evenly around the clock, which make a regular 17-sided shape. The others are much harder to draw.
 
 # A list we could count but not trust
 
-Which clock faces can a minimal sum use? A sum might use any clock face with any number of marks. A theorem of Mann says that, after a rotation, a minimal sum of weight 17 uses only the clock with 510510 marks, that is 2 times 3 times 5 times 7 times 11 times 13 times 17. That is large, but it is a fixed finite clock, so a computer can search it.
+Which clock faces can a minimal sum use? A sum might use any clock face with any number of marks. A theorem of Mann says that, after a rotation, a minimal sum of weight 17 uses only points of the clock with 510510 marks, that is 2 times 3 times 5 times 7 times 11 times 13 times 17. That is large, but it is a fixed finite clock, so a computer can search it.
 
 Floating point is the usual way a computer handles numbers with decimals. It rounds. Adding the three arrows of a triangle should give exactly zero, but a rounded computation leaves a tiny number that is not zero. A floating point program therefore has to decide that a tiny leftover "counts as zero". It cannot tell a true zero from a very small nonzero number. A list made that way is a good guide, not a proof. The table compares the two ways of adding the three arrows of the triangle.
 
@@ -56,9 +62,9 @@ The number of minimal sums grows fast with the weight (Figure 2). Up to weight 1
 
 ![Number of minimal sums for each weight, up to rotation, as counted by the search run in the paper (proved exact at weight 17 only). There is none at weight 4. Weight 17, in red, is the one proved here.](figures/fig4_counts.png){width=80%}
 
-In an earlier paper [Per26a] we wrote a new, exact search and found **8260** minimal sums of weight 17, up to rotation. The list of [CDK] has 8258, so it misses two (Figure 3). Another group had already reported 8260, as a provisional total, without a proof [WDR].
+In an earlier paper [Per26a] we wrote a new, exact search and found **8260** minimal sums of weight 17, up to rotation. The authors of [CDK] list 51 types for weight 17 and give no count of sums. Written out as sums, those 51 types give 8258 (a count made in [Per26a]), so two sums are missing (Figure 3). Another group, Ward, Daugherty and Ryan, had already reported 8260, as a provisional total, without a proof [WDR].
 
-![The list of Christie, Dykema and Klep has 8258 sums, the exact search found 8260. The red part is drawn larger than its true share, so that it can be seen.](figures/fig5_8258_8260.png){width=90%}
+![The 51 types of Christie, Dykema and Klep, written out as sums, give 8258; the exact search found 8260. The red part is drawn larger than its true share, so that it can be seen.](figures/fig5_8258_8260.png){width=90%}
 
 That earlier paper is a computation. Its answer is checked only by comparing one program with another. Two programs can agree and still be wrong in the same way. The question here is: can we replace that comparison by a proof?
 
@@ -78,9 +84,9 @@ The proof has three parts (Figure 4).
 
 - **Known facts, proved again in Lean.** Six statements, from Mann's theorem, the classification paper [CDK] and our earlier paper [Per26a], say which clock faces can matter and how a cancelling sum splits into smaller pieces. They are proved in Lean from the definitions, not assumed.
 - **The search, written in Lean and proved correct.** We rewrote the earlier search as a Lean program and proved two things: it finds only minimal sums, and it finds every minimal sum of a given weight as long as it already holds every minimal sum of each lower weight. Then we ran the argument up from weight 2 to weight 17, each weight resting on the ones below.
-- **The run, checked by the kernel.** To use that proof the search must actually be run, and the kernel must check what it produces. The run is cut into small pieces, each small enough to fit in memory. The whole certificate is 458 Lean files, built in 198 batches. A clean build takes about 6.2 hours of processor time (6 hours on the clock), and the largest single file needs 14.4 GiB of memory.
+- **The run, checked by the kernel.** To use that proof the search must actually be run, and the kernel must check what it produces. The run is cut into small pieces, each small enough to fit in memory. The whole certificate is 458 Lean files. The first full build of the proof, run as 198 build commands, took about 6.2 hours of processor time (6 hours on the clock); the second took about 5.2 hours of processor time. The largest single file needs 14.45 GiB of memory.
 
-The kernel proves, for each weight from 2 to 16 as well, that the list holds only minimal sums and misses none. Only at weight 17 does it also prove that the 8260 sums are pairwise different, which is what makes the **count** exact. So the counts below weight 17 in Figure 2 are those of the search run, in Lean's evaluator and outside the kernel. Their lists are proved sound and complete, but not proved to be free of repeats, and a sum listed twice would make a count too high. Those counts do agree with the published counts to weight 16 [CDK].
+The kernel proves, for each weight from 2 to 16 as well, that the list holds only minimal sums and misses none. Only at weight 17 does it also prove that the 8260 sums are pairwise different, which is what makes the **count** exact. So the counts below weight 17 in Figure 2 are those of the search run, in Lean's evaluator (the part of Lean that runs programs) and outside the kernel. Their lists are proved sound and complete, but not proved to be free of repeats, and a sum listed twice would make a count too high. Those counts do agree, to weight 16, with the counts that the types listed in [CDK] give when our earlier paper [Per26a] writes them out as sums.
 
 # What was checked, what you must trust, what is not covered
 
@@ -90,16 +96,16 @@ The kernel proves, for each weight from 2 to 16 as well, that the list holds onl
 
 **Not covered.** The proof treats weight 17 only for the count, and does not cover weights 18 and above. The number of **types** (the recipes of [CDK]) is 53 at weight 17. It is computed in the earlier paper, outside Lean, and is not part of the theorem. The theorem counts sums up to rotation, not types, because one type does not pin down a sum, and a sum can carry several type labels. And sums related by that deeper symmetry count separately.
 
-The proof also led to a small correction of the earlier paper. One hypothesis was missing in the "only if" half of its Lemma 2. No result of that paper depends on it.
+The proof also led to a small correction of the earlier paper, which that paper now carries: one hypothesis was missing in the "only if" half of its Lemma 2. No result of that paper depends on it.
 
 # Has this been done before?
 
-A search of Mathlib (commit fc4f59e), public Lean, Rocq and Isabelle code on GitHub (30 November 2026) and the Lean Zulip archive (to 25 October 2026) found no formalisation of the classification of minimal vanishing sums. A search of the arXiv API (30 November 2026) found no article on a formalisation of it. We make no priority claim: the contribution is the formal proof, not the count. The paper lists the sources, and if a reader knows of earlier work, we will correct the text and give credit.
+A search of Mathlib (commit fc4f59e, one fixed version of the library), of public code on GitHub in Lean and in two other proof assistants, Rocq and Isabelle (30 November 2026), and of the Lean Zulip archive, the forum of the Lean community (to 25 October 2026), found no formalisation of the classification of minimal vanishing sums. A search of the arXiv API, the search interface of the arXiv preprint server (30 November 2026), found no article on a formalisation of it. We make no priority claim: the contribution is the formal proof, not the count. The paper lists the sources, and if a reader knows of earlier work, we will correct the text and give credit.
 
 # Where to go next
 
 - The paper [Per26b], with the Lean files (folder `lean/`), the comparison scripts and the list of 8260 sums (folder `code/`), and the instructions to rebuild everything. Licence: MIT for the code, CC BY 4.0 for the text and data.
-- The earlier paper [Per26a], and its introductory text [Per26c], for the search itself and the two sums of weight 17 that the list of [CDK] lacks.
+- The earlier paper [Per26a], and its introductory text [Per26c], for the search itself and the two types of weight 17 that the list of [CDK] lacks.
 - The classification by hand up to weight 16 [CDK].
 
 # Acknowledgements {-}
@@ -108,7 +114,7 @@ We are grateful to Christie, Dykema and Klep, whose paper *Classifying minimal v
 
 # Use of AI {-}
 
-Claude (Anthropic) was used in November 2026, under the author's direction, for drafting, figures and checks.
+Claude (Anthropic) was used in November and December 2026, under the author's direction, for drafting, figures and checks.
 
 # Read the research paper {-}
 
@@ -134,4 +140,4 @@ DOI: [doi:10.5281/zenodo.24663507](https://doi.org/10.5281/zenodo.24663507)
 
 [Per26c] M. Perreault, *Which ways of adding up to zero did a list miss? Introductory text to Missing types in the conjectural classification of minimal vanishing sums of roots of unity of weights 17 to 21*, 2026, Zenodo. [doi:10.5281/zenodo.24576582](https://doi.org/10.5281/zenodo.24576582).
 
-[WDR] G. J. Ward, B. W. Daugherty, S. M. Ryan, *Minimal vanishing sums of roots of unity: counts to weight 16, restricted conductor-210 enumerations to weight 27, rational dimension up to seventeen, and bonds of K_{p,q} for the minimal sums of 2pq-th roots*, Zenodo, versions 1.0 (2026-10-19) to 1.5 (2026-10-26), [doi:10.5281/zenodo.23483793](https://doi.org/10.5281/zenodo.23483793).
+[WDR] G. J. Ward, B. W. Daugherty, S. M. Ryan, *Minimal vanishing sums of roots of unity: counts to weight 16, restricted conductor-210 enumerations to weight 27, rational dimension up to seventeen, and bonds of $K_{p,q}$ for the minimal sums of 2pq-th roots*, Zenodo, versions 1.0 (2026-10-19) to 1.5 (2026-10-26), [doi:10.5281/zenodo.23483793](https://doi.org/10.5281/zenodo.23483793).

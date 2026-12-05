@@ -9,7 +9,7 @@
       "affiliation": "Independent researcher"
     }
   ],
-  "description": "<p>A plain-language introduction to a research paper that proves in Lean that the list of 8260 minimal vanishing sums of roots of unity of weight 17 is complete. The paper has the proofs; this note has the idea, and it says what the computer checked, what you must trust, and what the paper does not claim.</p>",
+  "description": "<p>A plain-language introduction to a research paper that proves in Lean that the list of 8260 minimal vanishing sums of roots of unity of weight 17 is complete. The paper has the proofs; this note has the idea, and it says what the computer checked, what you must trust, and what the paper does not claim. Version 1.0.2 corrects three statements of version 1.0.1.</p>",
   "keywords": [
     "vanishing sums of roots of unity",
     "formal proof",
@@ -17,7 +17,7 @@
     "Mathlib"
   ],
   "license": "cc-by-4.0",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.24663507",

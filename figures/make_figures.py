@@ -178,7 +178,7 @@ def fig5():
     ax.axis("off")
     ax.barh(3.4, 98.5, left=0, height=1.3, color=BLUE)
     ax.barh(3.4, 1.5, left=98.5, height=1.3, color=RED)
-    ax.text(49, 3.4, "8258 sums on the list of Christie, Dykema and Klep", ha="center", va="center",
+    ax.text(49, 3.4, "8258 sums from the 51 types of Christie, Dykema and Klep", ha="center", va="center",
             color="white", fontsize=12.5)
     ax.annotate("2 more,\nfound by the\nexact search", xy=(99.2, 4.1), xytext=(89, 5.7),
                 ha="center", va="top", fontsize=11.5, color=RED,
