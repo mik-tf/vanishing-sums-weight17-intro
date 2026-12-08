@@ -10,4 +10,4 @@ Source: [intro.md](intro.md). PDF: [vanishing-sums-weight17-intro.pdf](vanishing
 
 ## Cite as
 
-Perreault, M. Can a computer prove that a list is complete? Introductory text to A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete, version 1.0.2. https://github.com/mik-tf/vanishing-sums-weight17-intro (DOI: [10.5281/zenodo.24671749](https://doi.org/10.5281/zenodo.24671749) (all versions; v1.0 is [10.5281/zenodo.24671750](https://doi.org/10.5281/zenodo.24671750))). See [CITATION.cff](CITATION.cff).
+Perreault, M. Can a computer prove that a list is complete? Introductory text to A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete, version 1.0.3. https://github.com/mik-tf/vanishing-sums-weight17-intro (DOI: [10.5281/zenodo.24671749](https://doi.org/10.5281/zenodo.24671749) (all versions; v1.0 is [10.5281/zenodo.24671750](https://doi.org/10.5281/zenodo.24671750))). See [CITATION.cff](CITATION.cff).

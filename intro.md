@@ -2,7 +2,7 @@
 title: 'Can a computer prove that a list is complete? `\\[1.2ex]\large\itshape`{=latex} Introductory text to A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete'
 description: "An introduction, without needing equations, to what it means for a computer to prove that a list is complete: the reader will understand minimal vanishing sums of weight 17, what a proof assistant checks, and what the Lean proof did and did not cover. Version 1.0.2 corrects three statements of version 1.0.1."
 author: "Michaël Perreault"
-date: "2026-12-05"
+date: "2026-12-08"
 format: "article"
 toc: false
 header_footer_policy: "all"
@@ -19,12 +19,6 @@ header_title: "Can a computer prove that a list is complete?"
 DOI of this text: [doi:10.5281/zenodo.24671749](https://doi.org/10.5281/zenodo.24671749) (all versions)
 
 This is an introductory text to the research paper *A machine-checked proof that the 8260 minimal vanishing sums of roots of unity of weight 17 are complete* [Per26b], by the same author. The paper has the proofs and the code. This note has the idea, built up from small pictures. No equations are needed to follow it. It says what the computer checked, what you have to trust, and what the proof does not cover.
-
-# Correction (v1.0.2) {#correction}
-
-Versions 1.0 and 1.0.1 of this text made three statements that were not correct, and this version corrects them. First, they said that the list of Christie, Dykema and Klep [CDK] has 8258 sums of weight 17. They said it in three places: in the text ("The list of [CDK] has 8258, so it misses two"), in the caption of Figure 3 and on the blue bar of Figure 3. But the authors of [CDK] list 51 types at weight 17, which are recipes for sums, and give no count of sums. The number 8258 is our own count: it is what those 51 types give when our earlier paper [Per26a] writes them out as sums. The text, the caption and the figure now say so, as the research paper does from its version 1.0.4. Second, they said that the counts below weight 17 "agree with the published counts to weight 16 [CDK]". At those weights too, the authors of [CDK] list types and give no count of sums. The counts that agree are the ones their types give when written out as sums in [Per26a], and the text now says so. Third, they said that "a clean build takes about 6.2 hours of processor time". The build that was timed was not a clean one: it was the first full build of the proof, run as 198 build commands, with one file already built. The text now calls it the first full build and adds the time of the second, as the research paper does from its version 1.0.4. No result of the paper changes. The other changes are small, such as these: the line at the top now gives the DOI of this text, which was left unfilled; the correction of Lemma 2 is described as one that the earlier paper now carries; the memory figure is now 14.45 GiB, where it was 14.4; Ward, Daugherty and Ryan are named; and a few technical terms get a word of explanation.
-
-The terms used here are explained in the sections below.
 
 # Arrows that cancel
 
@@ -104,7 +98,7 @@ A search of Mathlib (commit fc4f59e, one fixed version of the library), of publi
 
 # Where to go next
 
-- The paper [Per26b], with the Lean files (folder `lean/`), the comparison scripts and the list of 8260 sums (folder `code/`), and the instructions to rebuild everything. Licence: MIT for the code, CC BY 4.0 for the text and data.
+- The paper [Per26b], with the Lean files (the lean folder), the comparison scripts and the list of 8260 sums (the code folder), and the instructions to rebuild everything. Licence: MIT for the code, CC BY 4.0 for the text and data.
 - The earlier paper [Per26a], and its introductory text [Per26c], for the search itself and the two types of weight 17 that the list of [CDK] lacks.
 - The classification by hand up to weight 16 [CDK].
 
@@ -141,3 +135,9 @@ DOI: [doi:10.5281/zenodo.24663507](https://doi.org/10.5281/zenodo.24663507)
 [Per26c] M. Perreault, *Which ways of adding up to zero did a list miss? Introductory text to Missing types in the conjectural classification of minimal vanishing sums of roots of unity of weights 17 to 21*, 2026, Zenodo. [doi:10.5281/zenodo.24576582](https://doi.org/10.5281/zenodo.24576582).
 
 [WDR] G. J. Ward, B. W. Daugherty, S. M. Ryan, *Minimal vanishing sums of roots of unity: counts to weight 16, restricted conductor-210 enumerations to weight 27, rational dimension up to seventeen, and bonds of $K_{p,q}$ for the minimal sums of 2pq-th roots*, Zenodo, versions 1.0 (2026-10-19) to 1.5 (2026-10-26), [doi:10.5281/zenodo.23483793](https://doi.org/10.5281/zenodo.23483793).
+
+# Correction (v1.0.2) {#correction}
+
+Versions 1.0 and 1.0.1 of this text made three statements that were not correct, and this version corrects them. First, they said that the list of Christie, Dykema and Klep [CDK] has 8258 sums of weight 17. They said it in three places: in the text ("The list of [CDK] has 8258, so it misses two"), in the caption of Figure 3 and on the blue bar of Figure 3. But the authors of [CDK] list 51 types at weight 17, which are recipes for sums, and give no count of sums. The number 8258 is our own count: it is what those 51 types give when our earlier paper [Per26a] writes them out as sums. The text, the caption and the figure now say so, as the research paper does from its version 1.0.4. Second, they said that the counts below weight 17 "agree with the published counts to weight 16 [CDK]". At those weights too, the authors of [CDK] list types and give no count of sums. The counts that agree are the ones their types give when written out as sums in [Per26a], and the text now says so. Third, they said that "a clean build takes about 6.2 hours of processor time". The build that was timed was not a clean one: it was the first full build of the proof, run as 198 build commands, with one file already built. The text now calls it the first full build and adds the time of the second, as the research paper does from its version 1.0.4. No result of the paper changes. The other changes are small, such as these: the line at the top now gives the DOI of this text, which was left unfilled; the correction of Lemma 2 is described as one that the earlier paper now carries; the memory figure is now 14.45 GiB, where it was 14.4; Ward, Daugherty and Ryan are named; and a few technical terms get a word of explanation.
+
+The terms used here are explained in the sections below.
